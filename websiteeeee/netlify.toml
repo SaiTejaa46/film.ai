@@ -1,0 +1,19 @@
+[build]
+  publish = "frontend"
+  functions = "netlify/functions"
+
+# Optional: keep functions bundled cleanly
+[functions]
+  node_bundler = "esbuild"
+
+# API -> Function redirect
+[[redirects]]
+  from = "/api/generate"
+  to = "/.netlify/functions/generate"
+  status = 200
+
+# SPA-ish routing not required, but ensure root serves index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

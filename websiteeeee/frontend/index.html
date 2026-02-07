@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Story Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-book-open"></i> AI Story Generator</h1>
+            <p id="tagline">Create beautiful stories under the night sky</p>
+        </header>
+
+        <!-- Theme Toggle -->
+        <div class="theme-toggle">
+            <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">
+                <i class="fas fa-moon" id="theme-icon"></i>
+            </button>
+            <div class="theme-indicator" id="theme-indicator">
+                <span id="theme-text">Dark Theme</span>
+            </div>
+        </div>
+
+        <!-- Night Sky Elements -->
+        <div class="moon"></div>
+        <div class="shooting-stars">
+            <div class="shooting-star"></div>
+            <div class="shooting-star"></div>
+            <div class="shooting-star"></div>
+            <div class="shooting-star"></div>
+            <div class="shooting-star"></div>
+            <div class="shooting-star"></div>
+            <div class="shooting-star"></div>
+            <div class="shooting-star"></div>
+            <div class="shooting-star"></div>
+            <div class="shooting-star"></div>
+        </div>
+        
+        <!-- Falling Comets -->
+        <div class="falling-comets">
+            <div class="falling-comet"></div>
+            <div class="falling-comet"></div>
+            <div class="falling-comet"></div>
+            <div class="falling-comet"></div>
+            <div class="falling-comet"></div>
+            <div class="falling-comet"></div>
+            <div class="falling-comet"></div>
+            <div class="falling-comet"></div>
+        </div>
+
+        <!-- Sunrise Elements -->
+        <div class="sun" id="sun"></div>
+        <div class="sun-rays" id="sun-rays"></div>
+        <div class="clouds" id="clouds">
+            <div class="cloud"></div>
+            <div class="cloud"></div>
+            <div class="cloud"></div>
+        </div>
+
+        <main class="main-content">
+            <section class="input-section">
+                <div class="form-container">
+                    <h2><i class="fas fa-pen"></i> Story Prompt</h2>
+                    <div class="prompt-container">
+                        <textarea 
+                            id="story-prompt" 
+                            placeholder="Enter your story idea here... (e.g., a boy lost in a jungle)"
+                            rows="4"
+                        ></textarea>
+                        <div class="prompt-examples">
+                            <p><strong>Try these examples:</strong></p>
+                            <div class="examples">
+                                <span class="example" onclick="setExample('a boy lost in a jungle')">🌴 a boy lost in a jungle</span>
+                                <span class="example" onclick="setExample('two astronauts discover a mysterious planet')">🚀 two astronauts discover a mysterious planet</span>
+                                <span class="example" onclick="setExample('a detective solving their first case')">🔍 a detective solving their first case</span>
+                                <span class="example" onclick="setExample('a friendship between a robot and a child')">🤖 a friendship between a robot and a child</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="generate-btn" id="generate-btn" onclick="generateStory()">
+                    <i class="fas fa-magic"></i> Generate Story
+                </button>
+            </section>
+
+            <section class="output-section" id="output-section" style="display: none;">
+                <div class="story-container">
+                    <div class="story-header">
+                        <h2><i class="fas fa-book"></i> Your Story</h2>
+                        <div class="story-actions">
+                            <button onclick="copyStory()" class="action-btn">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                            <button onclick="downloadStory()" class="action-btn">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                            <button onclick="regenerateStory()" class="action-btn">
+                                <i class="fas fa-redo"></i> New Story
+                            </button>
+                        </div>
+                    </div>
+                    <div class="story-content" id="story-content">
+                        <!-- Generated story will appear here -->
+                    </div>
+                </div>
+            </section>
+
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Generating your story...</p>
+            </div>
+
+            <div class="error-message" id="error-message" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span id="error-text"></span>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
